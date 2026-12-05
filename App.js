@@ -1,12 +1,15 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-
+import { StyleSheet, View } from 'react-native';
+import { PaperProvider } from 'react-native-paper';
+import ProductContainer from './Screens/Product/ProductContainer';
+import Header from './Screens/Shared/Header';
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>HELLO MOBILE</Text>
-      <StatusBar style="auto" />
-    </View>
+    <PaperProvider>
+      <View style={styles.container}>
+        <Header />
+        <ProductContainer />
+      </View>
+    </PaperProvider>
   );
 }
 
