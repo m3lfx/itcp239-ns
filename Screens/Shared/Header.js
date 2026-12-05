@@ -1,6 +1,5 @@
 import React from "react"
-import { StyleSheet, Image, SafeAreaView, View } from "react-native"
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { StyleSheet, Image, View } from "react-native"
 const Header = () => {
     return (
         <View style={styles.header}>

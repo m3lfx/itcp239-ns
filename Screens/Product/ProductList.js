@@ -1,12 +1,14 @@
 import React from "react";
 import { TouchableOpacity, View, Dimensions } from "react-native";
 import ProductCard from "./ProductCard";
-var { width } = Dimensions.get("window")
+import { useNavigation } from '@react-navigation/native';
+const { width } = Dimensions.get("window")
 
 const ProductList = ({ item }) => {
+    const navigation = useNavigation();
     // const { item } = props;
     return (
-        <TouchableOpacity style={{ width: '50%' }}>
+        <TouchableOpacity style={{ width: '50%' }} onPress={() => navigation.navigate("Product Detail", { item })}>
             <View style={{ width: width / 2, backgroundColor: 'gainsboro' }}>
                 <ProductCard {...item} />
             </View>

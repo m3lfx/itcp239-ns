@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { View, ScrollView, StyleSheet, Dimensions } from 'react-native'
-import { Surface, Text, TextInput, Icon } from "react-native-paper";
+import { Surface, Text, TextInput } from "react-native-paper";
 import ProductList from './ProductList'
 import Banner from "../Shared/Banner";
 import SearchedProduct from "./SearchedProduct";
@@ -10,15 +10,15 @@ const data = require('../../assets/data/products.json')
 const productCategories = require('../../assets/data/categories.json')
 
 
-var { height } = Dimensions.get('window')
+const { height } = Dimensions.get('window')
 
 const ProductContainer = () => {
-    const [products, setProducts] = useState([])
-    const [productsFiltered, setProductsFiltered] = useState([]);
-    const [focus, setFocus] = useState();
-    const [categories, setCategories] = useState([]);
-    const [active, setActive] = useState([]);
-    const [initialState, setInitialState] = useState([])
+    const [products] = useState(data)
+    const [productsFiltered, setProductsFiltered] = useState(data);
+    const [focus, setFocus] = useState(false);
+    const [categories] = useState(productCategories);
+    const [active, setActive] = useState(-1);
+    const [initialState] = useState(data)
     const [productsCtg, setProductsCtg] = useState([])
 
     const searchProduct = (text) => {
@@ -35,35 +35,14 @@ const ProductContainer = () => {
     }
 
     const changeCtg = (ctg) => {
-        {
-            ctg === "all"
-                ? [setProductsCtg(initialState), setActive(true)]
-                : [
-                    setProductsCtg(
-                        products.filter((i) => i.category.$oid === ctg),
-                        setActive(true)
-                    ),
-                ];
+        if (ctg === "all") {
+            setProductsCtg(initialState);
+            setActive(true);
+        } else {
+            setProductsCtg(products.filter((i) => i.category.$oid === ctg));
+            setActive(true);
         }
     };
-
-    useEffect(() => {
-        setProducts(data);
-        setProductsFiltered(data);
-        setFocus(false);
-        setCategories(productCategories)
-        setActive(-1)
-        setInitialState(data);
-
-        return () => {
-            setProducts([])
-            setProductsFiltered([]);
-            setFocus();
-            setCategories([])
-            setActive()
-            setInitialState();
-        }
-    }, [])
 
     return (
         <Surface style={styles.container}>

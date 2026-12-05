@@ -1,23 +1,16 @@
-import { StyleSheet, View } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
-import ProductContainer from './Screens/Product/ProductContainer';
 import Header from './Screens/Shared/Header';
+import Main from './Navigators/Main';
+import { NavigationContainer } from '@react-navigation/native'
 export default function App() {
   return (
-    <PaperProvider>
-      <View style={styles.container}>
+    <NavigationContainer>
+      <PaperProvider>
         <Header />
-        <ProductContainer />
-      </View>
-    </PaperProvider>
+        <Main />
+      </PaperProvider>
+    </NavigationContainer>
+
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

@@ -2,7 +2,7 @@ import React from 'react';
 import { FlatList, StyleSheet, View, Dimensions } from 'react-native';
 import { Avatar, Surface, Text } from 'react-native-paper';
 
-var { width } = Dimensions.get("window")
+const { width } = Dimensions.get("window")
 
 const SearchedProduct = ({ productsFiltered }) => {
 
