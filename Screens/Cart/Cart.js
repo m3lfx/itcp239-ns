@@ -93,7 +93,7 @@ const Cart = () => {
                     <Button
                         alignItems="center"
                         buttonColor="green"
-                    // onPress={() => navigation.navigate('Checkout')}
+                        onPress={() => navigation.navigate('Checkout')}
                     >Check Out</Button>
                 </View>
 
