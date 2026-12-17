@@ -7,10 +7,14 @@ import {
     Text,
     Button
 } from 'react-native'
+import { addToCart } from '../../Redux/Actions/cartActions'
+import { useDispatch } from 'react-redux'
+import Toast from 'react-native-toast-message'
 
 const { width } = Dimensions.get("window");
 
 const ProductCard = (props) => {
+    const dispatch = useDispatch()
     const { name, price, image, countInStock } = props;
 
     return (
@@ -33,7 +37,22 @@ const ProductCard = (props) => {
 
             {countInStock > 0 ? (
                 <View style={{ marginBottom: 60 }}>
-                    <Button title={'Add'} color={'green'}> </Button>
+                    <View style={{ marginBottom: 60 }}>
+                        <Button
+                            title={'Add'}
+                            color={'green'}
+                            onPress={() => {
+                                // eslint-disable-next-line no-unused-expressions
+                                dispatch(addToCart({ ...props, quantity: 1, })),
+                                    Toast.show({
+                                        topOffset: 60,
+                                        type: "success",
+                                        text1: `${name} added to Cart`,
+                                        text2: "Go to your cart to complete order"
+                                    })
+                            }}
+                        > </Button>
+                    </View>
                 </View>
             ) : <Text style={{ marginTop: 20 }}>Currently Unavailable</Text>}
         </View>

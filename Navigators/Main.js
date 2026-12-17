@@ -2,8 +2,8 @@ import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
 import HomeNavigator from "./HomeNavigator";
-// import CartNavigator from "./CartNavigator";
-// import UserNavigator from "./UserNavigator";
+import CartNavigator from "./CartNavigator";
+import UserNavigator from "./UserNavigator";
 const Tab = createBottomTabNavigator();
 
 const Main = () => {
@@ -36,7 +36,7 @@ const Main = () => {
 
             <Tab.Screen
                 name="Cart"
-                component={HomeNavigator}
+                component={CartNavigator}
                 options={{
                     tabBarIcon: ({ color }) => {
                         return <Ionicons
@@ -67,7 +67,7 @@ const Main = () => {
             />
             <Tab.Screen
                 name="User"
-                component={HomeNavigator}
+                component={UserNavigator}
                 options={{
                     tabBarIcon: ({ color }) => {
                         return <Ionicons

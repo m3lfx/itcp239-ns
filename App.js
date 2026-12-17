@@ -2,14 +2,21 @@ import { PaperProvider } from 'react-native-paper';
 import Header from './Screens/Shared/Header';
 import Main from './Navigators/Main';
 import { NavigationContainer } from '@react-navigation/native'
+import { Provider } from 'react-redux';
+import store from './Redux/store';
+import Toast from 'react-native-toast-message';
 export default function App() {
   return (
-    <NavigationContainer>
-      <PaperProvider>
-        <Header />
-        <Main />
-      </PaperProvider>
-    </NavigationContainer>
+    <Provider store={store}>
+      <NavigationContainer>
+        <PaperProvider>
+          <Header />
+          <Main />
+        </PaperProvider>
+      </NavigationContainer>
+      <Toast />
+    </Provider>
+
 
   );
 }
